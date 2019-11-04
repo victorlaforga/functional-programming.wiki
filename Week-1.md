@@ -1,0 +1,3 @@
+## Monday
+On monday we started the week off with a short guest lecture with the client named Rik Herder. He is an 
+exhibition maker for the National Museum of Worldcultures. We have to come up with a concept where we visualize the data in a (interactive) data visualization. One of the requirements for the project is that the product should be realistic to show in a real exposition (not only a digital product).
