@@ -29,7 +29,7 @@ SELECT ?lengte ?cho ?place ?placeRegio ?placeRegioName ?title ?pic WHERE {
 ?place skos:broader ?placeRegio .
 ?placeRegio skos:prefLabel ?placeRegioName .
   ?cho dct:extent ?lengte.
-} ```
+}```
 
 Deze query haalt de volgende data op:
 
