@@ -34,6 +34,7 @@ SELECT ?lengte ?cho ?place ?placeRegio ?placeRegioName ?title ?pic WHERE {
 
 Deze query haalt de volgende data op:
 
+```
 {
 
 place: "",
@@ -44,6 +45,7 @@ placeRegioName: "",
 lengte: "",
 
 }
+```
 
 **Onderwerp**
 Ik wil gaan kijken naar Oorlog & Wapen vindingen omdat dit een erg breed begrip is waar veel doelgroepen iets mee kunnen. Hier binnen kan je als gebruiker ook door selecteren op objecten die je zelf wilt vinden. Deze feedback heb ik gekregen van Rik. Door meerdere filters toe te passen kunnen meerdere doelgroepen hun filters zelf bepalen. Zo kunnen bijvoorbeeld kinderen hier ook aan deelnemen. Hij vond het een tof concept om er verder mee te werken. 
