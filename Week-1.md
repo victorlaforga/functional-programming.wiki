@@ -10,3 +10,5 @@ First I started off searching for objects that were interesting to watch and int
 My concept is called _**War&WeaponTreasures**_. I want the user to see the different lengths of the objects, and compare it with objects that we use or see daily. I'm gonna use 3 different categories: **_weapons, fight and war_**.
 
 ![](https://user-images.githubusercontent.com/37700441/68128160-7b54da80-ff17-11e9-8bd5-fde5f8dffdb2.png)
+
+## Dinsdag
