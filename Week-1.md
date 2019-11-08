@@ -71,7 +71,7 @@ const runQuery = (url, query) => {
       });
   };
 ```
-De vervangende oplossing was om de data van me query te downloaden en omzetten in een js bestand. Dit bestand heb ik in me project gezet en 'data' genoemd.
+De vervangende oplossing was om de data van me query te downloaden en omzetten in een js bestand. Dit bestand heb ik in me project gezet en er een variabele aan mee gegeven die ik 'data' genoemd.
 
 ```
 const dataArray = data.results.bindings;
@@ -104,10 +104,13 @@ const data = {
 ```
 
 ## Donderdag
+
 Afgelopen nacht heb ik weer gewerkt waardoor ik deze dag niet naar de les kon. Ik heb een beetje thuis gewerkt en geprobeerd me data op te schonen en hiermee te spelen. Het was nieuw voor mij en ik moet zeggen dat ik het wel pittig vond. Het probleem waar ik tegen aanliep was dat ik niet alle objecten in een keer kon selecteren. Ik kon bijvoorbeeld wel 1 object aanpassen dmv lengtObj[15], maar niet alle objecten tegelijk. Het is me uiteindelijk wel gelukt na wat onderzoek en proberen door de volgende code te implementeren:
 ```
 lengthObjects.map(function(sizeObj) {
 		console.log(sizeobj)
 	}
 ```
+
+Hierdoor map ik door alle lengtes en geef ik die weer in me console.log
 ## Vrijdag
