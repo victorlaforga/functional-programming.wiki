@@ -50,12 +50,13 @@ lengte: "",
 ```
 
 **Onderwerp**
+
 Ik wil gaan kijken naar Oorlog & Wapen vindingen omdat dit een erg breed begrip is waar veel doelgroepen iets mee kunnen. Hier binnen kan je als gebruiker ook door selecteren op objecten die je zelf wilt vinden. Deze feedback heb ik gekregen van Rik. Door meerdere filters toe te passen kunnen meerdere doelgroepen hun filters zelf bepalen. Zo kunnen bijvoorbeeld kinderen hier ook aan deelnemen. Hij vond het een tof concept om er verder mee te werken. 
 
 In de middag heb ik me bezig gehouden met het filteren van de data. Veel maten/lengte's van objecten staan anders geformuleerd dus hiervoor moet ik een formule voor schrijven om uiteindelijk alleen de lengte uit de data te halen. 
 
 ## Woensdag
-Vandaag heb ik de data opgehaald vanuit de database. Ik heb eerst de data gefetched omdat we dit in het vorig project ook hadden gedaan_(frontend-applications)_. Ik haal de data op en die zet ik vervolgens om in een JSON formaat. Vanuit hier vond ik het lastig om de data buiten de functie te gebruiken. In React ging dit veel makkelijker door middel van props, met javascript kon dat helaas niet waardoor ik naar een oplossing moest zoeken om een globale variabele aan te maken met de data. Vervolgens heb ik samen met Martijn een functie geschreven die ervoor zorgde dat ik de data wel in een nieuwe functie kon meegeven vanuit de runQuery functie. Maar dat was niet ideaal waardoor ik toch voor een ander oplossing heb gekozen.
+Vandaag heb ik de data opgehaald vanuit de database. Ik heb eerst de data gefetchd omdat we dit in het vorig project ook hadden gedaan_(frontend-applications)_. Ik haal de data op en die zet ik vervolgens om in een JSON formaat. Vanuit hier vond ik het lastig om de data buiten de functie te gebruiken. In React ging dit veel makkelijker door middel van props, met javascript kon dat helaas niet waardoor ik naar een oplossing moest zoeken om een globale variabele aan te maken met de data. Vervolgens heb ik samen met Martijn een functie geschreven die ervoor zorgde dat ik de data wel in een nieuwe functie kon meegeven vanuit de runQuery functie. Maar dat was niet ideaal waardoor ik toch voor een ander oplossing heb gekozen.
 
 ```
 const url = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-16/sparql"
@@ -71,6 +72,10 @@ const runQuery = (url, query) => {
   };
 ```
 De vervangende oplossing was om de data van me query te downloaden en omzetten in een js bestand. Dit bestand heb ik in me project gezet en 'data' genoemd.
+
+```
+const dataArray = data.results.bindings;
+```
 
 ```
 const data = {
@@ -99,5 +104,10 @@ const data = {
 ```
 
 ## Donderdag
-Afgelopen nacht heb ik weer gewerkt waardoor ik deze dag niet naar de les kon. Ik heb een beetje thuis gewerkt en geprobeerd me data op te schonen. Het was nieuw voor mij en ik moet zeggen dat ik het wel pittig vond. Ik heb het voorbee
+Afgelopen nacht heb ik weer gewerkt waardoor ik deze dag niet naar de les kon. Ik heb een beetje thuis gewerkt en geprobeerd me data op te schonen en hiermee te spelen. Het was nieuw voor mij en ik moet zeggen dat ik het wel pittig vond. Het probleem waar ik tegen aanliep was dat ik niet alle objecten in een keer kon selecteren. Ik kon bijvoorbeeld wel 1 object aanpassen dmv lengtObj[15], maar niet alle objecten tegelijk. Het is me uiteindelijk wel gelukt na wat onderzoek en proberen door de volgende code te implementeren:
+```
+lengthObjects.map(function(sizeObj) {
+		console.log(sizeobj)
+	}
+```
 ## Vrijdag
