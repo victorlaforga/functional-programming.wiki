@@ -112,5 +112,20 @@ lengthObjects.map(function(sizeObj) {
 	}
 ```
 
-Hierdoor map ik door alle lengtes en geef ik die weer in me console.log
+Hierdoor map ik door alle lengtes en geef ik die weer in me console.log.
+
+
 ## Vrijdag
+
+Vandaag zijn de check-ups. Ik ben vandaag verder gegaan met het data opschonen en een paar dingetjes zijn gelukt. Ik liep wel tegen een nieuw probleem aan. In de functie hieronder wil ik alle _**x's**_ verwijderen (en dus vervangen voor een lege string) als het object een string is. Bij de regel die gecomment, kwam ik niet verder. De eerste x werd alleen vervangen in de string, niet allemaal. Hier liep ik dus vast en ik kon niet plaatsen waar het aan lag. Op een gegeven moment heb ik het in een regex expressie gezet, en dit loste het probleem op; alle x's werden vervangen voor een lege string.
+
+```
+lengthObjects.map(function(sizeObj) {
+	
+	if(sizeObj && typeof sizeObj === "string") {
+		
+		// sizeObj = sizeObj.replace('x', "");
+                   sizeObj = sizeObj.replace(/x/g, "");
+}
+}
+```
