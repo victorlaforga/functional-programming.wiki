@@ -1,3 +1,5 @@
+# Wiki is momenteel NL/ENG. Uiteindelijk wordt alles ENG !!
+
 ## Monday
 On monday we started the week off with a short guest lecture with the client named Rik Herder. He is an 
 exhibition maker for the National Museum of Worldcultures. We have to come up with a concept where we visualize the data in a (interactive) data visualization. One of the requirements for the project is that the product should be realistic to show in a real exposition (not only a digital product). 
@@ -51,3 +53,51 @@ lengte: "",
 Ik wil gaan kijken naar Oorlog & Wapen vindingen omdat dit een erg breed begrip is waar veel doelgroepen iets mee kunnen. Hier binnen kan je als gebruiker ook door selecteren op objecten die je zelf wilt vinden. Deze feedback heb ik gekregen van Rik. Door meerdere filters toe te passen kunnen meerdere doelgroepen hun filters zelf bepalen. Zo kunnen bijvoorbeeld kinderen hier ook aan deelnemen. Hij vond het een tof concept om er verder mee te werken. 
 
 In de middag heb ik me bezig gehouden met het filteren van de data. Veel maten/lengte's van objecten staan anders geformuleerd dus hiervoor moet ik een formule voor schrijven om uiteindelijk alleen de lengte uit de data te halen. 
+
+## Woensdag
+Vandaag heb ik de data opgehaald vanuit de database. Ik heb eerst de data gefetched omdat we dit in het vorig project ook hadden gedaan_(frontend-applications)_. Ik haal de data op en die zet ik vervolgens om in een JSON formaat. Vanuit hier vond ik het lastig om de data buiten de functie te gebruiken. In React ging dit veel makkelijker door middel van props, met javascript kon dat helaas niet waardoor ik naar een oplossing moest zoeken om een globale variabele aan te maken met de data. Vervolgens heb ik samen met Martijn een functie geschreven die ervoor zorgde dat ik de data wel in een nieuwe functie kon meegeven vanuit de runQuery functie. Maar dat was niet ideaal waardoor ik toch voor een ander oplossing heb gekozen.
+
+```
+const url = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-16/sparql"
+
+
+const runQuery = (url, query) => {
+    // Call the url with the query attached, output data
+    fetch(url + "?query=" + encodeURIComponent(query) + "&format=json")
+      .then(res => res.json())
+      .then(json => {
+        const dataArray = (json.results.bindings); 
+      });
+  };
+```
+De vervangende oplossing was om de data van me query te downloaden en omzetten in een js bestand. Dit bestand heb ik in me project gezet en 'data' genoemd.
+
+```
+const data = {
+  "head": {
+    "link": [],
+    "vars": [
+      "lengte",
+      "cho",
+      "place",
+      "placeRegio",
+      "placeRegioName",
+      "title",
+      "pic"
+    ]
+  },
+  "results": {
+    "distinct": false,
+    "ordered": true,
+    "bindings": [
+      {
+        "lengte": {
+          "type": "literal",
+          "value": "l 159 x br 5 x h 3.2 cm"
+        },
+        "cho": {....
+```
+
+## Donderdag
+Afgelopen nacht heb ik weer gewerkt waardoor ik deze dag niet naar de les kon. Ik heb een beetje thuis gewerkt en geprobeerd me data op te schonen. Het was nieuw voor mij en ik moet zeggen dat ik het wel pittig vond. Ik heb het voorbee
+## Vrijdag
