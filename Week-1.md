@@ -16,7 +16,8 @@ Mijn concept heet _**War&WeaponTreasures**_. Ik wil de gebruiker de verschillend
 ## Dinsdag
 Afgelopen nacht heb ik een halve dienst gewerkt. Hierdoor heb ik de ochtend gemist. Ik heb aan me queries gewerkt. Uiteindelijk heb ik een query geschreven die meerdere data ophaalt en ook oa. de lengte van elk object in mijn selectie. 
 
-```PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+```javascript
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX dc: <http://purl.org/dc/elements/1.1/>
 PREFIX dct: <http://purl.org/dc/terms/>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
@@ -36,7 +37,7 @@ SELECT ?lengte ?cho ?place ?placeRegio ?placeRegioName ?title ?pic WHERE {
 
 Deze query haalt de volgende data op:
 
-```
+```javascript
 {
 
 place: "",
@@ -58,7 +59,7 @@ In de middag heb ik me bezig gehouden met het filteren van de data. Veel maten/l
 ## Woensdag
 Vandaag heb ik de data opgehaald vanuit de database. Ik heb eerst de data gefetchd omdat we dit in het vorig project ook hadden gedaan_(frontend-applications)_. Ik haal de data op en die zet ik vervolgens om in een JSON formaat. Vanuit hier vond ik het lastig om de data buiten de functie te gebruiken. In React ging dit veel makkelijker door middel van props, met javascript kon dat helaas niet waardoor ik naar een oplossing moest zoeken om een globale variabele aan te maken met de data. Vervolgens heb ik samen met Martijn een functie geschreven die ervoor zorgde dat ik de data wel in een nieuwe functie kon meegeven vanuit de runQuery functie. Maar dat was niet ideaal waardoor ik toch voor een ander oplossing heb gekozen.
 
-```
+```javascript
 const url = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-16/sparql"
 
 
@@ -73,11 +74,11 @@ const runQuery = (url, query) => {
 ```
 De vervangende oplossing was om de data van me query te downloaden en omzetten in een js bestand. Dit bestand heb ik in me project gezet en er een variabele aan mee gegeven die ik 'data' genoemd.
 
-```
+```javascript
 const dataArray = data.results.bindings;
 ```
 
-```
+```javascript
 const data = {
   "head": {
     "link": [],
@@ -106,7 +107,7 @@ const data = {
 ## Donderdag
 
 Afgelopen nacht heb ik weer gewerkt waardoor ik deze dag niet naar de les kon. Ik heb een beetje thuis gewerkt en geprobeerd me data op te schonen en hiermee te spelen. Het was nieuw voor mij en ik moet zeggen dat ik het wel pittig vond. Het probleem waar ik tegen aanliep was dat ik niet alle objecten in een keer kon selecteren. Ik kon bijvoorbeeld wel 1 object aanpassen dmv lengtObj[15], maar niet alle objecten tegelijk. Het is me uiteindelijk wel gelukt na wat onderzoek en proberen door de volgende code te implementeren:
-```
+```javascript
 lengthObjects.map(function(sizeObj) {
 		console.log(sizeobj)
 	}
@@ -119,7 +120,7 @@ Hierdoor map ik door alle lengtes en geef ik die weer in me console.log.
 
 Vandaag zijn de check-ups. Ik ben vandaag verder gegaan met het data opschonen en een paar dingetjes zijn gelukt. Ik liep wel tegen een nieuw probleem aan. In de functie hieronder wil ik alle _**x's**_ verwijderen (en dus vervangen voor een lege string) als het object een string is. Bij de regel die gecomment, kwam ik niet verder. De eerste x werd alleen vervangen in de string, niet allemaal. Hier liep ik dus vast en ik kon niet plaatsen waar het aan lag. Op een gegeven moment heb ik het in een regex expressie gezet, en dit loste het probleem op; alle x's werden vervangen voor een lege string.
 
-```
+```javascript
 lengthObjects.map(function(sizeObj) {
 	
 	if(sizeObj && typeof sizeObj === "string") {
