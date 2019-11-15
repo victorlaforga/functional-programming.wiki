@@ -1,6 +1,6 @@
-# Wiki is momenteel NL/ENG. Uiteindelijk wordt alles ENG !!
 
-## Monday
+
+## Maandag
 Op maandag zijn we de week begonnen met een gastcollege van de klant genaamd Rik Herder. Hij is een
 tentoonstelling maker voor het Nationaal Museum van Worldcultures. We moeten met een concept komen waarbij we de data visualiseren in een (interactieve) data visualisatie. Een van de vereisten voor het project is dat het product in een echte compositie moet worden tentoon gesteld (niet alleen een digitaal product. 
 
