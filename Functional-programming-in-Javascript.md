@@ -25,7 +25,7 @@ Voor dit project heb ik data moeten schoonmaken, voor mijn applicatie had ik de 
 * "diam 11 x h 12.5 cm"
 
 
-```
+```javascript
 export const cleanData = lengthObjects.map(size => {
   size = size.toLowerCase();
   
