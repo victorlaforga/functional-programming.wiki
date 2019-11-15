@@ -39,11 +39,11 @@ export const cleanData = lengthObjects.map(size => {
     size = size.replace(/,/g, "."); 
 
     if (size.match("l")) {
-      size = size.slice(0, 7).replace(/[^0-9/.]/g, "");
-    } else if (size)
-      if (size.match(/[ˆ(\d|+|\-)]/g) === null) {
+      return size.slice(0, 7).replace(/[^0-9/.]/g, "");
+    } 
+    if (size.match(/[ˆ(\d|+|\-)]/g) === null) {
         return size.replace(size, "");
-      }
+    }
 
     // if first character of string is a number, slice vanaf het 3de character (omdat er geen lengtes zij van meer dan 4 cijfers)
     if (size.charAt(0) != NaN) {
