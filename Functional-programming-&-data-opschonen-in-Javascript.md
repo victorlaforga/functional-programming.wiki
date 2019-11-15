@@ -24,12 +24,13 @@ Voor dit project heb ik data moeten schoonmaken, voor mijn applicatie had ik de 
 * "zwaard: l 91 x br 12 x dikte 4.6  cm↵schede: l 78,5 x br 63 x h 2,4 cm"
 * "diam 11 x h 12.5 cm"
 
+## Mijn clean-up functie
 
 ```javascript
 export const cleanData = lengthObjects.map(size => {
   size = size.toLowerCase();
   
-  // regex expression which matches all characters exceptin between ()
+  // regex expression which matches all characters except in between ()
   size = size.replace(size.match(/\(.*?\)/g), "")
   // regex expression which matches all characters except: l, numbers, '.' , whitespace & x
   size = size.replace(/[^l0-9\d\sx.]/g, "");
@@ -51,3 +52,44 @@ export const cleanData = lengthObjects.map(size => {
   }
 });
 ```
+## Overige opschoning
+
+Na de functie cleanData heb ik dus een array met allemaal strings en daar binnen in zitten cijfers. Deze strings moet ik omzetten in numbers, dat doe ik in de eerste regel. Vervolgens map ik weer binnen de dataArray om hieruit de titel, foto, & regioNaam te halen, en die in een nieuwe array stoppen.
+
+Daarna heb ik 2 functies in de comments gezet omdat ik in de stappen erna de array met alle lengtes mee geef als object property. En als ik die functies toepas, dan zijn er 200 waardes/numbers weg, waardoor ik ze niet meer kan koppelen aan de nieuwe array met regio, titel en afbeelding. Vandaar dat ik deze functies nog buiten heb gelaten. Een oplossing hiervoor is om het vanuit de restOfDataWithSize te doen.
+
+De functies in de comments verwijderen alle waardes die kleiner zijn dan 3cm of ```NaN``` zijn. 
+
+```javascript
+export let dataIntoNumber = cleanData.map(Number);
+
+const restOfData = dataArray.map(item => {
+  let newArr = {};
+  newArr.title = item.title.value;
+  newArr.pic = item.pic.value;
+  newArr.regio = item.placeRegioName.value;
+  return newArr;
+});
+
+// function smallerThan(size) {
+//   return size >= 3;
+// }
+
+// function ifNan(size) {
+//   return !Number.isNaN(size);
+// }
+
+// dataIntoNumber = dataIntoNumber.filter(smallerThan, ifNan);
+
+// code gemaakt met behulp van Robert & Eyup
+for(let count=0; count < restOfData.length;count++){
+
+  restOfData[count].size = dataIntoNumber[count]
+  }
+
+  
+export const restOfDataWithSize = restOfData;
+
+
+```
+Ik map eerst door de array om vervolgens alleen de lengte's in een string te krijgen. Daarna vervang ik size door mijn 'standaard' replace functies: zoals to lowercase, replace everything between () & verwijder bepaalde characters.
