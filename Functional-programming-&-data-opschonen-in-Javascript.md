@@ -1,6 +1,6 @@
 Functioneel programmeren is een stijl die wordt gebruikt om problemen op een makkelijke manier op te lossen, het zijn functies die buiten de global scope worden aangemaakt waardoor de globale scope niet wordt aangetast. 
 
-## Kenmmerken functional programmeren
+## Kenmerken functional programmeren
 
 1. Functies zijn geïsoleerd - variabelen en objecten binnen de functie hebben geen invloed op de rest van de code
 2. Functies met weinig side effects - 
